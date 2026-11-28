@@ -124,6 +124,17 @@
     return `${businessSlug}-${phoneDigits.slice(-4)}`;
   }
 
+  function generateRecoveryCode(businessName) {
+    const businessSlug = generateAccountCode(businessName, "").replace(/-$/, "");
+    let code;
+    do {
+      const randomValue = new Uint32Array(1);
+      window.crypto.getRandomValues(randomValue);
+      code = `${businessSlug}-${String(randomValue[0] % 1000000).padStart(6, "0")}`;
+    } while (accounts[code]);
+    return code;
+  }
+
   function validAccountState(value) {
     return value && typeof value === "object" && Array.isArray(value.daily) && Array.isArray(value.staff) &&
       Array.isArray(value.expenses) && Array.isArray(value.products) && value.settings && typeof value.settings === "object" &&
@@ -324,6 +335,8 @@
     const login = mode === "login";
     $("authTabs").hidden = false;
     $("registrationSuccess").hidden = true;
+    $("recoveryForm").hidden = true;
+    $("recoverySuccess").hidden = true;
     $("businessProfileForm").hidden = login;
     $("loginForm").hidden = !login;
     $("profileCancel").hidden = true;
@@ -345,6 +358,17 @@
     $("businessSetup").hidden = false;
     document.title = "Our Business";
     (login ? $("loginCode") : $("profileBusinessName")).focus();
+  }
+
+  function showCodeRecovery() {
+    $("loginForm").hidden = true;
+    $("recoverySuccess").hidden = true;
+    $("recoveryError").textContent = "";
+    $("recoveryForm").hidden = false;
+    $("setupEyebrow").textContent = "ACCOUNT RECOVERY";
+    $("setupTitle").innerHTML = "Get a new <em>account code.</em>";
+    $("setupIntro").textContent = "Enter the phone number saved with your salon account.";
+    $("recoveryPhone").focus();
   }
 
   function showRegistrationSuccess(code, migrated) {
@@ -1035,6 +1059,59 @@
         return;
       }
       openDashboard(code);
+    });
+    $("forgotCodeButton").addEventListener("click", showCodeRecovery);
+    $("cancelRecoveryButton").addEventListener("click", () => showAuthMode("login"));
+    $("recoveryForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!$("recoveryForm").reportValidity()) return;
+      const phoneDigits = $("recoveryPhone").value.replace(/\D/g, "");
+      if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+        $("recoveryError").textContent = "Enter the full phone number, including its country calling code.";
+        return;
+      }
+
+      const matches = Object.entries(accounts).filter(([, account]) =>
+        account.profile.phone.replace(/\D/g, "") === phoneDigits
+      );
+      if (matches.length !== 1) {
+        $("recoveryError").textContent = matches.length
+          ? "More than one salon account uses this number. Contact your salon administrator for help."
+          : "No salon account with that phone number was found in this browser.";
+        return;
+      }
+
+      const [oldCode, account] = matches[0];
+      let newCode;
+      try {
+        newCode = generateRecoveryCode(account.profile.businessName);
+        const previousAccounts = accounts;
+        accounts = { ...accounts };
+        delete accounts[oldCode];
+        accounts[newCode] = account;
+        try {
+          saveAccounts();
+        } catch (error) {
+          accounts = previousAccounts;
+          throw error;
+        }
+      } catch (error) {
+        $("recoveryError").textContent = `Could not update your account code: ${error.message}`;
+        return;
+      }
+
+      $("recoveredCode").textContent = newCode;
+      $("recoveryForm").hidden = true;
+      $("recoverySuccess").hidden = false;
+      $("setupEyebrow").textContent = "NEW ACCOUNT CODE";
+      $("setupTitle").innerHTML = "Your code is <em>updated.</em>";
+      $("setupIntro").textContent = "Save your new code before continuing.";
+      $("returnToLoginButton").focus();
+    });
+    $("returnToLoginButton").addEventListener("click", () => {
+      const newCode = $("recoveredCode").textContent;
+      showAuthMode("login");
+      $("loginCode").value = newCode;
     });
     $("loginCode").addEventListener("input", () => { $("loginError").textContent = ""; });
     $("profilePhone").addEventListener("input", () => {

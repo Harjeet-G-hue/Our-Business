@@ -289,6 +289,8 @@ td:first-child { color: #373630; font-weight: 600; }
 .setup-card form input::placeholder { color: #b7b5ad; }
 .phone-hint { color: #a09d94; font-size: 8px; margin: -7px 0 0; }
 .login-hint { color: #a09d94; font-size: 8px; line-height: 1.55; margin: -7px 0 0; }
+.text-button { justify-self: start; color: #8b744b; background: none; border: 0; padding: 0; font-size: 9px; text-decoration: underline; text-underline-offset: 2px; }
+.text-button:hover { color: #5d4a2d; }
 .setup-error { color: #ad5144; font-size: 9px; margin: -7px 0 0; min-height: 0; }
 .setup-error:empty { display: none; }
 .setup-actions { display: flex; gap: 8px; margin-top: 1px; }

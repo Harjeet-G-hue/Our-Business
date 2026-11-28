@@ -214,10 +214,23 @@
       </form>
       <form id="loginForm" hidden>
         <label>Account code<input type="text" id="loginCode" maxlength="96" placeholder="e.g. our-business-4321" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
-        <p class="login-hint">Forgot it? Use your business name in lowercase with hyphens, then a dash and the last four digits of your phone number.</p>
+        <p class="login-hint">Use the current account code saved for this browser. If you have lost it, use account recovery below.</p>
         <p class="setup-error" id="loginError" aria-live="polite"></p>
         <div class="setup-actions"><button class="button button-primary" type="submit">Log in to your salon <span>→</span></button></div>
+        <button class="text-button" id="forgotCodeButton" type="button">Forgot account code?</button>
       </form>
+      <form id="recoveryForm" hidden>
+        <label>Phone number used to register<input type="tel" id="recoveryPhone" maxlength="24" placeholder="Include your country calling code" autocomplete="tel" required></label>
+        <p class="login-hint">This app stores accounts in this browser and cannot send SMS. If the number matches, your new code will be shown here.</p>
+        <p class="setup-error" id="recoveryError" aria-live="polite"></p>
+        <div class="setup-actions"><button class="button button-primary" type="submit">Get a new account code <span>→</span></button><button class="button button-quiet" id="cancelRecoveryButton" type="button">Back</button></div>
+      </form>
+      <section id="recoverySuccess" class="registration-success" hidden>
+        <p>Your account code has been replaced in this browser.</p>
+        <div class="account-code"><span>YOUR NEW ACCOUNT CODE</span><strong id="recoveredCode"></strong></div>
+        <p class="auth-warning">No SMS was sent. Save this code somewhere safe; the previous code will no longer work in this browser.</p>
+        <button class="button button-primary" id="returnToLoginButton" type="button">Return to log in <span>→</span></button>
+      </section>
       <section id="registrationSuccess" class="registration-success" hidden>
         <p>Your salon account is ready. Save this code to log in again.</p>
         <div class="account-code"><span>YOUR ACCOUNT CODE</span><strong id="generatedCode"></strong></div>
