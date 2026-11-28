@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Salon business management, inventory and profit planning.">
+  <title>Our Business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" id="brandLink" aria-label="Salon dashboard">
+        <span class="brand-mark" id="brandMark">S</span>
+        <span class="brand-copy"><strong id="businessName">Our Business</strong><small>BUSINESS MANAGEMENT</small></span>
+      </a>
+      <div class="salon-chip"><span class="status-dot"></span><span id="salonChipName">BUSINESS OVERVIEW</span></div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-link" data-page="daily"><span class="nav-icon">▤</span>Daily business</button>
+        <button class="nav-link" data-page="staff"><span class="nav-icon">♙</span>Team & payroll</button>
+        <button class="nav-link" data-page="expenses"><span class="nav-icon">◈</span>Expenses</button>
+        <button class="nav-link" data-page="inventory"><span class="nav-icon">▦</span>Products & stock</button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▥</span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-spark">✦</span>
+          <p>Beautiful business starts with knowing your numbers.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar" id="ownerInitials">OW</div>
+          <div><strong id="sidebarOwnerName">Salon owner</strong><small id="sidebarOwnerPhone">Administrator</small></div>
+          <button class="profile-menu logout-button" id="logoutButton" type="button" aria-label="Log out" title="Log out">↪</button>
+          <button class="profile-menu" id="editProfileButton" type="button" aria-label="Edit business profile" title="Edit business profile">···</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span id="breadcrumbBusinessName">Our Business</span><i>/</i><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button" id="backupButton" title="Backup or restore data" aria-label="Backup or restore data">↥</button>
+          <button class="header-logout" id="headerLogoutButton" type="button" aria-label="Log out"><span aria-hidden="true">↪</span><span>Log out</span></button>
+          <button class="owner-button" id="ownerButton"><span class="owner-avatar" id="headerOwnerInitials">OW</span><span id="headerOwnerName">Owner</span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-section active" id="page-dashboard">
+          <div class="page-heading dashboard-heading">
+            <div><p class="eyebrow">OUR BUSINESS AT A GLANCE</p><h1>Good business, <em>beautifully</em> done.</h1><p class="subtitle">Here’s how your business is performing.</p></div>
+            <label class="period-picker"><span>VIEW PERIOD</span><input type="month" id="dashboardMonth"></label>
+          </div>
+          <article class="panel overview-target">
+            <div class="overview-target-main">
+              <p class="eyebrow">YOUR MONTH-END REVENUE TARGET</p>
+              <div class="overview-target-value"><strong id="dailyTarget">₹0</strong><span>per working day</span></div>
+              <p class="overview-target-copy">Aim for this daily revenue to cover your salon’s costs and finish the month with <strong id="goalValue">₹0</strong> in profit.</p>
+            </div>
+            <div class="overview-target-details">
+              <div class="target-inputs">
+                <label>Desired monthly profit <div class="input-with-prefix"><span>₹</span><input type="number" id="desiredProfit" min="0" step="500" value="50000"></div></label>
+                <label>Working days this month <input type="number" id="workingDays" min="1" max="31" step="1" value="26"></label>
+              </div>
+              <div class="overview-required"><span>REQUIRED MONTHLY REVENUE</span><strong id="requiredMonthlyRevenue">₹0</strong></div>
+              <div class="progress-label"><span>Monthly revenue goal progress</span><span id="targetProgressText">0%</span></div>
+              <div class="progress-track"><span id="targetProgress"></span></div>
+              <div class="target-footer"><span id="targetStatus">Start logging revenue to track your goal.</span><button class="text-button" data-navigate="daily">Add today's entry →</button></div>
+            </div>
+          </article>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>Today's revenue</span><span class="metric-icon gold-icon">↗</span></div><strong id="todayRevenue" class="metric-value">₹0</strong><small id="todayTransactions">From 0 customers</small></article>
+            <article class="metric-card"><div class="metric-top"><span>Today's expenses</span><span class="metric-icon soft-icon">↘</span></div><strong id="todayExpenses" class="metric-value">₹0</strong><small>Dated business costs</small></article>
+            <article class="metric-card dark-metric"><div class="metric-top"><span>Today's net profit</span><span class="metric-icon dark-icon">✦</span></div><strong id="todayProfit" class="metric-value">₹0</strong><small id="todayProfitCaption">Revenue less expenses</small></article>
+          </div>
+          <div class="section-title-row"><div><p class="eyebrow">MONTHLY PERFORMANCE</p><h2>The numbers that matter</h2></div><button class="text-button" data-navigate="reports">View reports <span>→</span></button></div>
+          <div class="metric-grid monthly-metrics">
+            <article class="metric-card compact"><div class="metric-top"><span>Monthly revenue</span><span class="metric-icon gold-icon">↗</span></div><strong id="monthRevenue" class="metric-value">₹0</strong><small id="monthDailyAverage">₹0 daily average</small></article>
+            <article class="metric-card compact"><div class="metric-top"><span>Total expenses</span><span class="metric-icon soft-icon">↘</span></div><strong id="monthExpenses" class="metric-value">₹0</strong><small>All recorded costs</small></article>
+            <article class="metric-card compact"><div class="metric-top"><span>Net profit / loss</span><span class="metric-icon soft-icon">◒</span></div><strong id="monthProfit" class="metric-value">₹0</strong><small id="monthProfitCaption">Revenue less expenses</small></article>
+          </div>
+          <div class="dashboard-lower">
+            <article class="panel revenue-panel">
+              <div class="panel-heading"><div><p class="eyebrow">REVENUE & COSTS</p><h3>Daily business</h3></div><span class="legend"><i class="legend-dot income-dot"></i>Income <i class="legend-dot expense-dot"></i>Expenses</span></div>
+              <div class="chart-area"><canvas id="overviewChart" aria-label="Daily income and expenses chart"></canvas></div>
+            </article>
+          </div>
+          <div class="section-title-row recent-title"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Latest daily entries</h2></div><button class="text-button" data-navigate="daily">All entries <span>→</span></button></div>
+          <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>DATE</th><th>CUSTOMERS</th><th>REVENUE</th><th>EXPENSES</th><th>NET PROFIT</th><th></th></tr></thead><tbody id="recentEntries"></tbody></table></div></article>
+        </section>
+
+        <section class="page-section" id="page-daily">
+          <div class="page-heading"><div><p class="eyebrow">DAILY BUSINESS</p><h1>Every day, <em>accounted for.</em></h1><p class="subtitle">Record your takings and operating costs, then keep an eye on your daily performance.</p></div></div>
+          <div class="content-grid entry-grid">
+            <article class="panel form-panel">
+              <div class="panel-heading"><div><p class="eyebrow">DAILY REGISTER</p><h3 id="dailyFormTitle">Add daily entry</h3></div><span class="form-step">01 / DAILY</span></div>
+              <form id="dailyForm">
+                <input type="hidden" id="dailyId">
+                <div class="form-grid">
+                  <label>Date<input type="date" id="dailyDate" required></label>
+                  <label>Total customers<input type="number" id="dailyCustomers" min="0" step="1" placeholder="e.g. 18" required></label>
+                  <label>Cash received <span class="optional">₹</span><input type="number" id="dailyCash" min="0" step="0.01" placeholder="0.00" required></label>
+                  <label>UPI / card received <span class="optional">₹</span><input type="number" id="dailyDigital" min="0" step="0.01" placeholder="0.00" required></label>
+                  <label>Daily expenses <span class="optional">₹</span><input type="number" id="dailyExpense" min="0" step="0.01" placeholder="0.00" value="0" required></label>
+                  <label>Miscellaneous expenses <span class="optional">₹</span><input type="number" id="dailyMisc" min="0" step="0.01" placeholder="0.00" value="0" required></label>
+                </div>
+                <div class="calculation-strip"><div><span>TOTAL REVENUE</span><strong id="dailyPreviewRevenue">₹0</strong></div><i>−</i><div><span>TOTAL EXPENSES</span><strong id="dailyPreviewExpense">₹0</strong></div><i>=</i><div><span>NET FOR THE DAY</span><strong id="dailyPreviewProfit">₹0</strong></div></div>
+                <div class="form-actions"><button class="button button-primary" type="submit" id="dailySubmit">Save daily entry <span>→</span></button><button class="button button-quiet" type="button" id="dailyCancel" hidden>Cancel edit</button></div>
+              </form>
+            </article>
+            <article class="panel tip-panel"><span class="tip-icon">✦</span><p class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</p><h3>Close the books before you close up.</h3><p>Enter cash and UPI/card takings separately. Your total revenue and net for the day update automatically.</p><div class="tip-rule"></div><div class="tip-stat"><span>THIS MONTH'S REVENUE</span><strong id="dailyMonthRevenue">₹0</strong></div></article>
+          </div>
+          <div class="section-title-row"><div><p class="eyebrow">YOUR REGISTER</p><h2>Previous daily entries</h2></div><span class="record-count" id="dailyCount">0 entries</span></div>
+          <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>DATE</th><th>CUSTOMERS</th><th>CASH</th><th>UPI / CARD</th><th>REVENUE</th><th>EXPENSES</th><th>NET</th><th>ACTIONS</th></tr></thead><tbody id="dailyEntries"></tbody></table></div></article>
+        </section>
+
+        <section class="page-section" id="page-staff">
+          <div class="page-heading"><div><p class="eyebrow">YOUR PEOPLE, YOUR GREATEST ASSET</p><h1>Meet the <em>talent.</em></h1><p class="subtitle">Manage your team, monthly salaries, incentives and payment status in one place.</p></div><div class="heading-stat"><span>MONTHLY PAYROLL</span><strong id="staffPayrollHeading">₹0</strong></div></div>
+          <div class="content-grid entry-grid">
+            <article class="panel form-panel"><div class="panel-heading"><div><p class="eyebrow">TEAM DIRECTORY</p><h3 id="staffFormTitle">Add a team member</h3></div><span class="form-step">02 / TEAM</span></div>
+              <form id="staffForm"><input type="hidden" id="staffId"><div class="form-grid">
+                <label>Staff name<input type="text" id="staffName" maxlength="80" placeholder="Full name" required></label>
+                <label>Age<input type="number" id="staffAge" min="14" max="100" step="1" placeholder="e.g. 28"></label>
+                <label>Job role<input type="text" id="staffRole" maxlength="80" placeholder="e.g. Senior stylist" required></label>
+                <label>Monthly salary <span class="optional">₹</span><input type="number" id="staffSalary" min="0" step="0.01" placeholder="0.00" required></label>
+                <label>Joining date<input type="date" id="staffJoining" required></label>
+                <label>Incentives / bonuses <span class="optional">₹</span><input type="number" id="staffBonus" min="0" step="0.01" placeholder="0.00" value="0" required></label>
+                <label class="full-field">Salary payment status<select id="staffStatus"><option value="Pending">Pending</option><option value="Paid">Paid</option></select></label>
+              </div><div class="form-actions"><button class="button button-primary" type="submit" id="staffSubmit">Add team member <span>→</span></button><button class="button button-quiet" type="button" id="staffCancel" hidden>Cancel edit</button></div></form>
+            </article>
+            <article class="panel payroll-panel"><div class="panel-heading"><div><p class="eyebrow">MONTHLY PAYROLL</p><h3>Team costs</h3></div><span class="payroll-icon">♙</span></div><strong class="big-number" id="staffPayroll">₹0</strong><p>Monthly salary and incentives across your team.</p><div class="payroll-breakdown"><div><span>Team members</span><strong id="staffCount">0</strong></div><div><span>Paid this month</span><strong id="staffPaid">₹0</strong></div><div><span>Still to pay</span><strong id="staffPending">₹0</strong></div></div><button class="text-button" data-navigate="reports">See expense breakdown →</button></article>
+          </div>
+          <div class="section-title-row"><div><p class="eyebrow">THE PEOPLE BEHIND THE MAGIC</p><h2>Team directory</h2></div><span class="record-count" id="staffRecordCount">0 team members</span></div>
+          <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>NAME</th><th>ROLE</th><th>AGE</th><th>JOINED</th><th>SALARY</th><th>INCENTIVES</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="staffEntries"></tbody></table></div></article>
+        </section>
+
+        <section class="page-section" id="page-expenses">
+          <div class="page-heading"><div><p class="eyebrow">THE COST OF RUNNING BEAUTIFULLY</p><h1>Keep costs in <em>check.</em></h1><p class="subtitle">Log rent, bills and other business expenses. Your P&L updates as you go.</p></div><div class="heading-stat"><span>THIS MONTH'S COSTS</span><strong id="expenseTotalHeading">₹0</strong></div></div>
+          <div class="content-grid entry-grid">
+            <article class="panel form-panel"><div class="panel-heading"><div><p class="eyebrow">EXPENSE REGISTER</p><h3 id="expenseFormTitle">Add an expense</h3></div><span class="form-step">03 / COSTS</span></div>
+              <form id="expenseForm"><input type="hidden" id="expenseId"><div class="form-grid">
+                <label>Expense category<select id="expenseCategory" required><option value="Shop rent">Shop rent</option><option value="Electricity">Electricity</option><option value="Water">Water</option><option value="Internet">Internet</option><option value="Maintenance">Maintenance</option><option value="Cleaning">Cleaning</option><option value="Other">Other business expense</option></select></label>
+                <label>Amount <span class="optional">₹</span><input type="number" id="expenseAmount" min="0" step="0.01" placeholder="0.00" required></label>
+                <label>Date<input type="date" id="expenseDate" required></label>
+                <label>Type<select id="expenseType"><option value="Fixed">Fixed</option><option value="Variable">Variable</option></select></label>
+                <label class="full-field">Notes <span class="optional">Optional</span><input type="text" id="expenseNotes" maxlength="160" placeholder="Add a note or reference"></label>
+              </div><div class="form-actions"><button class="button button-primary" type="submit" id="expenseSubmit">Save expense <span>→</span></button><button class="button button-quiet" type="button" id="expenseCancel" hidden>Cancel edit</button></div></form>
+            </article>
+            <article class="panel expense-summary"><div class="panel-heading"><div><p class="eyebrow">MONTHLY COST MIX</p><h3>Where it goes</h3></div><span class="expense-icon">◈</span></div><div id="expenseBreakdown" class="breakdown-list"></div><div id="expenseTypes" class="expense-types"></div><div class="summary-total"><span>THIS MONTH'S TOTAL</span><strong id="expenseTotal">₹0</strong></div></article>
+          </div>
+          <div class="section-title-row"><div><p class="eyebrow">ALL BUSINESS COSTS</p><h2>Expense history</h2></div><span class="record-count" id="expenseCount">0 expenses</span></div>
+          <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>DATE</th><th>CATEGORY</th><th>TYPE</th><th>NOTES</th><th>AMOUNT</th><th>ACTIONS</th></tr></thead><tbody id="expenseEntries"></tbody></table></div></article>
+        </section>
+
+        <section class="page-section" id="page-inventory">
+          <div class="page-heading"><div><p class="eyebrow">THE TOOLS OF YOUR TRADE</p><h1>Stock up on <em>great work.</em></h1><p class="subtitle">Track product purchases, stock on hand and items that need a restock.</p></div><div class="heading-stat"><span>THIS MONTH'S PURCHASES</span><strong id="productCostHeading">₹0</strong></div></div>
+          <div class="inventory-highlights"><article class="panel inventory-highlight"><span class="inventory-highlight-icon">▦</span><div><small>PRODUCTS TRACKED</small><strong id="productCount">0</strong></div></article><article class="panel inventory-highlight"><span class="inventory-highlight-icon low-icon">!</span><div><small>LOW STOCK ALERTS</small><strong id="lowStockCount">0</strong></div></article><article class="panel inventory-highlight"><span class="inventory-highlight-icon">₹</span><div><small>MONTHLY PRODUCT COST</small><strong id="productCost">₹0</strong></div></article></div>
+          <div class="content-grid entry-grid">
+            <article class="panel form-panel"><div class="panel-heading"><div><p class="eyebrow">PRODUCT REGISTER</p><h3 id="productFormTitle">Record a purchase</h3></div><span class="form-step">04 / STOCK</span></div>
+              <form id="productForm"><input type="hidden" id="productId"><div class="form-grid">
+                <label>Product name<input type="text" id="productName" maxlength="100" placeholder="e.g. Colour protect shampoo" required></label>
+                <label>Product category<select id="productCategory"><option>Shampoo</option><option>Hair conditioner</option><option>Hair colour</option><option>Hair oils</option><option>Hair gels</option><option>Hair creams</option><option>Facial products</option><option>Other salon materials</option></select></label>
+                <label>Quantity purchased<input type="number" id="productQuantity" min="0" step="0.01" placeholder="e.g. 12" required></label>
+                <label>Purchase price <span class="optional">₹</span><input type="number" id="productPrice" min="0" step="0.01" placeholder="0.00" required></label>
+                <label>Purchase date<input type="date" id="productDate" required></label>
+                <label>Monthly consumption<input type="number" id="productConsumption" min="0" step="0.01" placeholder="e.g. 4" required></label>
+                <label>Remaining stock<input type="number" id="productStock" min="0" step="0.01" placeholder="e.g. 8" required></label>
+                <label>Low-stock alert at<input type="number" id="productThreshold" min="0" step="0.01" value="2" required></label>
+              </div><div class="form-actions"><button class="button button-primary" type="submit" id="productSubmit">Save product <span>→</span></button><button class="button button-quiet" type="button" id="productCancel" hidden>Cancel edit</button></div></form>
+            </article>
+            <article class="panel stock-note"><span class="tip-icon">✦</span><p class="eyebrow">STAY ONE STEP AHEAD</p><h3 id="stockAlertTitle">Your stock, at a glance.</h3><p id="stockAlertText">Add products to see what’s running low and when it’s time to reorder.</p><div class="tip-rule"></div><div class="stock-note-footer"><span>Product costs are calculated from purchase dates.</span></div></article>
+          </div>
+          <div class="section-title-row"><div><p class="eyebrow">SALON SHELF</p><h2>Products & stock</h2></div><span class="record-count" id="productRecordCount">0 products</span></div>
+          <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>CATEGORY</th><th>PURCHASED</th><th>DATE</th><th>CONSUMPTION / MO.</th><th>REMAINING</th><th>STOCK STATUS</th><th>ACTIONS</th></tr></thead><tbody id="productEntries"></tbody></table></div></article>
+        </section>
+
+        <section class="page-section" id="page-reports">
+          <div class="page-heading"><div><p class="eyebrow">THE BIGGER PICTURE</p><h1>Make numbers <em>work for you.</em></h1><p class="subtitle">Your monthly performance, expenses and target progress, all in one place.</p></div><label class="period-picker"><span>REPORT PERIOD</span><input type="month" id="reportMonth"></label></div>
+          <div class="report-kpis"><article class="panel report-kpi"><span>MONTHLY REVENUE</span><strong id="reportRevenue">₹0</strong><small id="reportGrowth">No previous month comparison</small></article><article class="panel report-kpi"><span>TOTAL EXPENSES</span><strong id="reportExpenses">₹0</strong><small>All recorded costs</small></article><article class="panel report-kpi"><span>NET PROFIT / LOSS</span><strong id="reportProfit">₹0</strong><small id="reportMargin">0% profit margin</small></article><article class="panel report-kpi"><span>PROFIT TARGET</span><strong id="reportTarget">₹0</strong><small id="reportTargetNote">Set a target on Overview</small></article></div>
+          <div class="reports-grid"><article class="panel report-chart-panel"><div class="panel-heading"><div><p class="eyebrow">DAY BY DAY</p><h3>Income & expenses</h3></div><span class="legend"><i class="legend-dot income-dot"></i>Income <i class="legend-dot expense-dot"></i>Expenses</span></div><div class="chart-area report-chart-area"><canvas id="reportDailyChart" aria-label="Monthly daily income and expense chart"></canvas></div></article><article class="panel report-chart-panel"><div class="panel-heading"><div><p class="eyebrow">WEEKLY VIEW</p><h3>Business performance</h3></div></div><div class="chart-area weekly-chart-area"><canvas id="weeklyChart" aria-label="Weekly revenue and expenses chart"></canvas></div></article></div>
+          <div class="reports-grid report-bottom"><article class="panel report-chart-panel"><div class="panel-heading"><div><p class="eyebrow">COST BREAKDOWN</p><h3>Monthly expenses</h3></div></div><div class="chart-area expense-chart-area"><canvas id="categoryChart" aria-label="Monthly expense category chart"></canvas></div><div id="categoryLegend" class="category-legend"></div></article><article class="panel target-panel report-target-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR GOAL, IN FOCUS</p><h3>Target check-in</h3></div><span class="target-star">✦</span></div><div class="report-target-stats"><div><span>Needed per working day</span><strong id="reportDailyTarget">₹0</strong></div><div><span>Weekly pace</span><strong id="reportWeeklyTarget">₹0</strong></div><div><span>Revenue remaining</span><strong id="reportRemaining">₹0</strong></div><div><span>Working days</span><strong id="reportWorkingDays">26</strong></div></div><div class="progress-track report-progress"><span id="reportProgress"></span></div><p id="reportTargetStatus" class="report-status">Set a monthly goal to start tracking.</p></article></div>
+          <div class="section-title-row report-table-heading"><div><p class="eyebrow">MONTHLY LEDGER</p><h2>Profit & loss summary</h2></div><div class="export-actions"><button class="button button-outline" id="exportCsv">↓ Download Excel / CSV</button><button class="button button-primary" id="printReport">Print / Save PDF <span>↗</span></button></div></div>
+          <article class="panel pnl-panel"><div class="pnl-row"><span>Daily business revenue</span><strong id="pnlRevenue">₹0</strong></div><div class="pnl-row"><span>Staff salaries & incentives</span><strong id="pnlPayroll">− ₹0</strong></div><div class="pnl-row"><span>Salon products purchased</span><strong id="pnlProducts">− ₹0</strong></div><div class="pnl-row"><span>Shop and operating expenses</span><strong id="pnlOperating">− ₹0</strong></div><div class="pnl-row total"><span>NET PROFIT / LOSS</span><strong id="pnlNet">₹0</strong></div></article>
+        </section>
+
+        <footer class="app-footer"><span><span id="footerBusinessName">Our Business</span> <i>•</i> BUSINESS MANAGER</span><span>Your business data stays in this browser.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="setup-backdrop" id="businessSetup" hidden>
+    <section class="setup-card" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+      <div class="setup-brand"><span class="brand-mark" id="setupBrandMark">OB</span><span class="brand-copy"><strong id="setupBusinessPreview">Our Business</strong><small>BUSINESS MANAGER</small></span></div>
+      <p class="eyebrow" id="setupEyebrow">SALON ACCOUNT</p>
+      <h1 id="setupTitle">Welcome to <em>your salon.</em></h1>
+      <p class="setup-intro" id="setupIntro">Register your salon or log in with your account code.</p>
+      <div class="auth-tabs" id="authTabs"><button class="auth-tab active" type="button" data-auth-mode="register">Register</button><button class="auth-tab" type="button" data-auth-mode="login">Log in</button></div>
+      <form id="businessProfileForm">
+        <label>Business name<input type="text" id="profileBusinessName" maxlength="80" placeholder="e.g. Our Business" autocomplete="organization" required></label>
+        <label>Owner name<input type="text" id="profileOwnerName" maxlength="80" placeholder="Your full name" autocomplete="name" required></label>
+        <label>Country / calling code<select id="profileCountryCode" autocomplete="country"></select></label>
+        <label>Phone number<input type="tel" id="profilePhone" maxlength="24" placeholder="Enter your number" autocomplete="tel-national" required></label>
+        <p class="phone-hint">Choose your country; its calling code will be added to your number.</p>
+        <p class="setup-error" id="profileError" aria-live="polite"></p>
+        <div class="setup-actions"><button class="button button-primary" id="profileSubmit" type="submit">Register salon <span>→</span></button><button class="button button-quiet" id="profileCancel" type="button" hidden>Cancel</button></div>
+      </form>
+      <form id="loginForm" hidden>
+        <label>Account code<input type="text" id="loginCode" maxlength="96" placeholder="e.g. our-business-4321" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+        <p class="login-hint">Forgot it? Use your business name in lowercase with hyphens, then a dash and the last four digits of your phone number.</p>
+        <p class="setup-error" id="loginError" aria-live="polite"></p>
+        <div class="setup-actions"><button class="button button-primary" type="submit">Log in to your salon <span>→</span></button></div>
+      </form>
+      <section id="registrationSuccess" class="registration-success" hidden>
+        <p>Your salon account is ready. Save this code to log in again.</p>
+        <div class="account-code"><span>YOUR ACCOUNT CODE</span><strong id="generatedCode"></strong></div>
+        <p class="auth-warning">This code is based on your business name and phone number, so it identifies your account but is not a secure password. Your account data is stored in this browser.</p>
+        <button class="button button-primary" id="openDashboardButton" type="button">Continue to dashboard <span>→</span></button>
+      </section>
+      <p class="privacy-note" id="setupPrivacyNote">Records are saved in this browser. Download regular backups to protect your data.</p>
+    </section>
+  </div>
+  <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
